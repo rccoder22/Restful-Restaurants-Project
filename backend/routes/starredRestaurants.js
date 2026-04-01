@@ -77,13 +77,51 @@ express.get("/:id", (req, res) => {
 /**
  * Feature 8: Adding to your list of starred restaurants.
  */
+express.post("/", (req, res) => {
+  const { body } = req;
+  const { starredRestaurantId, comment } = body;
+  
+  // Generate a unique ID for the new starred restaurant.
+  const newId = uuidv4();
+  const newStarredRestaurant = {
+    id: newId,
+    restaurantId: starredRestaurantId,
+    comment,
+  };
 
+  // Add the new starred restaurant to the list of starred restaurants.
+  STARRED_RESTAURANTS.push(newStarredRestaurant);
 
+  res.json(newStarredRestaurant);
+});
+
+// Send a success status code back to the client to let them know the starred restaurant was successfully added.
+if (res.statusCode === 200) {
+  res.sendStatus(200);
+  return;
+}
 
 
 /**
  * Feature 9: Deleting from your list of starred restaurants.
  */
+express.delete("/:id", (req, res) => {
+  const { id } = req.params;
+
+  const newListOfStarredRestaurants = STARRED_RESTAURANTS.filter(
+    (starredRestaurant) => starredRestaurant.id !== id
+  );
+  
+  // The user tried to delete a starred restaurant that doesn't exist.
+  if (STARRED_RESTAURANTS.length === newListOfStarredRestaurants.length) {
+    res.sendStatus(404);
+    return;
+  }
+
+  STARRED_RESTAURANTS = newListOfStarredRestaurants;
+
+  res.sendStatus(200);
+});
 
 
 /**

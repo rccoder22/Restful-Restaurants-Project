@@ -46,7 +46,7 @@ router.get("/:id", (req, res) => {
  */
 router.post("/", (req, res) => {
   const { body } = req;
-  const { name } = body;
+  const { restaurantId, comment } = body;
 
   // Generate a unique ID for the new restaurant.
   const newId = uuidv4();
