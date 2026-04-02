@@ -46,18 +46,16 @@ router.get("/:id", (req, res) => {
  */
 router.post("/", (req, res) => {
   const { body } = req;
-  const { restaurantId, comment } = body;
+  const { name } = req.body;
 
   // Generate a unique ID for the new restaurant.
-  const newId = uuidv4();
   const newRestaurant = {
-    id: newId,
+    id: uuidv4(),
     name,
   };
 
   // Add the new restaurant to the list of restaurants.
   ALL_RESTAURANTS.push(newRestaurant);
-
   res.json(newRestaurant);
 });
 

@@ -48,7 +48,7 @@ router.get("/", (req, res) => {
 /**
  * Feature 7: Getting a specific starred restaurant.
  */
-express.get("/:id", (req, res) => {
+router.get("/:id", (req, res) => {
   const { id } = req.params;
 
   // Find the starred restaurant with the matching id.
@@ -77,14 +77,13 @@ express.get("/:id", (req, res) => {
 /**
  * Feature 8: Adding to your list of starred restaurants.
  */
-express.post("/", (req, res) => {
+router.post("/", (req, res) => {
   const { body } = req;
   const { starredRestaurantId, comment } = body;
   
   // Generate a unique ID for the new starred restaurant.
-  const newId = uuidv4();
   const newStarredRestaurant = {
-    id: newId,
+    id: uuidv4(),
     restaurantId: starredRestaurantId,
     comment,
   };
@@ -92,20 +91,23 @@ express.post("/", (req, res) => {
   // Add the new starred restaurant to the list of starred restaurants.
   STARRED_RESTAURANTS.push(newStarredRestaurant);
 
-  res.json(newStarredRestaurant);
-});
+  const restaurant = ALL_RESTAURANTS.find(
+    (restaurant) => restaurant.id === id
+  );
 
-// Send a success status code back to the client to let them know the starred restaurant was successfully added.
-if (res.statusCode === 200) {
-  res.sendStatus(200);
-  return;
-}
+  res.json({
+    id: newStarredRestaurant.id,
+    restaurantId: id,
+    comment: newStarredRestaurant.comment,
+    name: restaurant ? restaurant.name : "",
+  });
+});
 
 
 /**
  * Feature 9: Deleting from your list of starred restaurants.
  */
-express.delete("/:id", (req, res) => {
+router.delete("/:id", (req, res) => {
   const { id } = req.params;
 
   const newListOfStarredRestaurants = STARRED_RESTAURANTS.filter(
@@ -119,7 +121,6 @@ express.delete("/:id", (req, res) => {
   }
 
   STARRED_RESTAURANTS = newListOfStarredRestaurants;
-
   res.sendStatus(200);
 });
 
@@ -127,6 +128,24 @@ express.delete("/:id", (req, res) => {
 /**
  * Feature 10: Updating your comment of a starred restaurant.
  */
+router.put("/:id", (req, res) => {
+  const { id } = req.params;
+  const { newComment } = req.body;
+
+  const starredRestaurant = STARRED_RESTAURANTS.find(
+    (starredRestaurant) => starredRestaurant.id === id
+  );
+  
+  // If the starred restaurant doesn't exist, let the client know.
+  if (!starredRestaurant) {
+    res.sendStatus(404);
+    return;
+  }
+
+  starredRestaurant.comment = newComment;
+
+  res.sendStatus(200);
+});
 
 
 
