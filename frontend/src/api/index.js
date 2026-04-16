@@ -1,1 +1,1 @@
-export const API_ENDPOINT = "http://localhost:3002";
+export const API_ENDPOINT = "http://localhost:3003";

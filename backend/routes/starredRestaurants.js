@@ -97,7 +97,7 @@ router.post("/", (req, res) => {
 
   res.json({
     id: newStarredRestaurant.id,
-    restaurantId: id,
+    restaurantId: starredRestaurantId,
     comment: newStarredRestaurant.comment,
     name: restaurant ? restaurant.name : "",
   });
